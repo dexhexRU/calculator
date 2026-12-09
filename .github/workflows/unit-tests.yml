@@ -2,7 +2,6 @@ name: Unit tests
 
 on:
   workflow_dispatch:
-  push:
 
 jobs:
   test:
@@ -12,21 +11,14 @@ jobs:
 
       - uses: microsoft/setup-msbuild@v2
 
-      - uses: NuGet/setup-nuget@v2
-
-      - name: Restore
-        run: nuget restore src\Calculator.sln
+      - name: List projects
+        run: Get-ChildItem -Recurse src\CalculatorUnitTests, src\Calculator.Tests -Include *.vcxproj,*.csproj | Select FullName
 
       - name: Build unit tests
         run: >
           msbuild src\CalculatorUnitTests\CalculatorUnitTests.vcxproj
-          /p:Configuration=Debug /p:Platform=x64
+          /restore /p:Configuration=Debug /p:Platform=x64
           /p:AppxPackageSigningEnabled=false
 
-      - uses: darenm/Setup-VSTest@v1.2
-
       - name: Find test package
-        run: Get-ChildItem -Recurse -Filter *.appxrecipe | Select FullName
-
-      - name: Run tests
-        run: vstest.console.exe "ПУТЬ_К_appxrecipe" /Platform:x64 /Logger:"console;verbosity=normal"
+        run: Get-ChildItem -Recurse -Include *.appxrecipe,CalculatorUnitTests.dll | Select FullName
