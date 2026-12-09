@@ -11,21 +11,12 @@ jobs:
 
       - uses: microsoft/setup-msbuild@v2
 
-      - name: List projects
-        run: Get-ChildItem -Recurse src\CalculatorUnitTests, src\Calculator.Tests -Include *.vcxproj,*.csproj | Select FullName
-
-      - name: Build unit tests
-        run: >
-          msbuild src\CalculatorUnitTests\CalculatorUnitTests.vcxproj
-          /restore /p:Configuration=Debug /p:Platform=x64
-          /p:AppxPackageSigningEnabled=false
-
-      - name: Find test package
-        run: Get-ChildItem -Recurse -Include *.appxrecipe,CalculatorUnitTests.dll | Select FullName
-   
       - name: Build unit tests
         run: >
           msbuild src\CalculatorUnitTests\CalculatorUnitTests.vcxproj
           /restore /p:Configuration=Debug /p:Platform=x64
           /p:AppxPackageSigningEnabled=false
           /p:SolutionDir=${{ github.workspace }}\src\
+
+      - name: Find test package
+        run: Get-ChildItem -Recurse -Include *.appxrecipe,CalculatorUnitTests.dll | Select FullName
