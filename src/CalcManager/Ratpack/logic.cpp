@@ -244,7 +244,7 @@ void modrat(_Inout_ PRAT* pa, _In_ PRAT b)
     remnum(&((*pa)->pp), tmp->pp, BASEX);
     mulnumx(&((*pa)->pq), tmp->pq);
 
-    if (needAdjust && !zerrat(*pa))
+    if (needAdjust)
     {
         _addrat(pa, b, BASEX);
     }
