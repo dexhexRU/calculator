@@ -22,3 +22,10 @@ jobs:
 
       - name: Find test package
         run: Get-ChildItem -Recurse -Include *.appxrecipe,CalculatorUnitTests.dll | Select FullName
+   
+      - name: Build unit tests
+        run: >
+          msbuild src\CalculatorUnitTests\CalculatorUnitTests.vcxproj
+          /restore /p:Configuration=Debug /p:Platform=x64
+          /p:AppxPackageSigningEnabled=false
+          /p:SolutionDir=${{ github.workspace }}\src\
