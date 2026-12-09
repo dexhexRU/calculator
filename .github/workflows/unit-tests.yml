@@ -20,3 +20,10 @@ jobs:
 
       - name: Find test package
         run: Get-ChildItem -Recurse -Include *.appxrecipe,CalculatorUnitTests.dll | Select FullName
+
+      - name: Run tests
+        run: |
+          $vstest = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\*\*\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe" | Select-Object -First 1 -ExpandProperty FullName
+          Write-Host "vstest: $vstest"
+          & $vstest "${{ github.workspace }}\src\x64\Debug\CalculatorUnitTests\CalculatorUnitTests.build.appxrecipe" /Platform:x64 /Logger:"console;verbosity=normal"
+          exit $LASTEXITCODE
